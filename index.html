@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Suggestion App</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+
+  .card {
+    background: white;
+    color: #333;
+    padding: 20px;
+    border-radius: 15px;
+    width: 200px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff6f61;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background: #ff3b2e;
+  }
+
+  .main-btn {
+    margin-top: 30px;
+    background: #00c853;
+    font-size: 18px;
+    padding: 15px 30px;
+  }
+
+  .main-btn:hover {
+    background: #009624;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>🍽️ Food Generator</h1>
+<p>Click buttons to get your meals!</p>
+
+<div class="container">
+
+  <div class="card">
+    <h2 id="breakfast">🍳 ?</h2>
+    <button onclick="suggestBreakfast()">Breakfast</button>
+  </div>
+
+  <div class="card">
+    <h2 id="lunch">🥪 ?</h2>
+    <button onclick="suggestLunch()">Lunch</button>
+  </div>
+
+  <div class="card">
+    <h2 id="dinner">🍝 ?</h2>
+    <button onclick="suggestDinner()">Dinner</button>
+  </div>
+
+</div>
+
+<button class="main-btn" onclick="suggestAll()">🎯 Full Day</button>
+
+<script>
+const breakfastFoods = ["🥞 Pancakes","🍳 Eggs & Toast","🥐 Croissant","🍓 Smoothie","🧇 Waffles"];
+const lunchFoods = ["🍔 Burger","🌮 Tacos","🍕 Pizza","🥗 Salad","🥪 Sandwich"];
+const dinnerFoods = ["🍝 Pasta","🍗 Chicken","🍣 Sushi","🍲 Soup","🥩 Steak"];
+
+function randomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function animateChange(id, newText) {
+  const el = document.getElementById(id);
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.innerText = newText;
+    el.style.opacity = 1;
+  }, 200);
+}
+
+function suggestBreakfast() {
+  animateChange("breakfast", randomItem(breakfastFoods));
+}
+
+function suggestLunch() {
+  animateChange("lunch", randomItem(lunchFoods));
+}
+
+function suggestDinner() {
+  animateChange("dinner", randomItem(dinnerFoods));
+}
+
+function suggestAll() {
+  suggestBreakfast();
+  suggestLunch();
+  suggestDinner();
+}
+</script>
+
+</body>
+</html>
+
